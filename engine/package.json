@@ -1,0 +1,31 @@
+{
+  "name": "ai-office-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Office core daemon: scheduler, state machine, event bus (Phase 0)",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc && cp src/db/schema.sql dist/db/schema.sql",
+    "start": "node dist/index.js",
+    "test": "node --import tsx --test test/*.test.ts",
+    "accept": "tsx scripts/accept.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "accept:live": "tsx scripts/accept-live.ts",
+    "accept:live2": "tsx scripts/accept-live2.ts",
+    "accept:live3": "tsx scripts/accept-live3.ts",
+    "accept:live4": "tsx scripts/accept-live4.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.199",
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.12.0",
+    "node-pptx-parser": "^1.0.1",
+    "zod": "^4.4.3"
+  }
+}

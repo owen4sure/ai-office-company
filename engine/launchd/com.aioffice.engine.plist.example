@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd template for running the AI Office Engine as a macOS daemon.
+
+  1. Copy this file to com.aioffice.engine.plist (same directory).
+  2. Replace every /ABSOLUTE/PATH/TO placeholder below:
+     - node binary:   run `which node` (e.g. /usr/local/bin/node or /opt/homebrew/bin/node)
+     - repo location: wherever you cloned ai-office
+     - HOME:          your home directory (launchd does not expand ~ or $HOME)
+  3. Build the engine first: cd engine && npm run build
+  4. Load it:   launchctl bootstrap gui/$(id -u) engine/launchd/com.aioffice.engine.plist
+     Reload:    launchctl kickstart -k gui/$(id -u)/com.aioffice.engine
+     Unload:    launchctl bootout gui/$(id -u)/com.aioffice.engine
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aioffice.engine</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/ABSOLUTE/PATH/TO/node</string>
+    <string>/ABSOLUTE/PATH/TO/ai-office/engine/dist/index.js</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/ABSOLUTE/PATH/TO/HOME/.ai-office/logs/engine.log</string>
+  <key>StandardErrorPath</key>
+  <string>/ABSOLUTE/PATH/TO/HOME/.ai-office/logs/engine.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AI_OFFICE_PORT</key>
+    <string>8890</string>
+  </dict>
+</dict>
+</plist>

@@ -1,0 +1,59 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production builds
+/build
+dist/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Claude Code local state (never commit permission settings)
+.claude/settings.json
+.claude/settings.local.json
+
+# playwright MCP session artifacts
+.playwright-mcp/
+
+# runtime state, not for git
+/tasks/
+/workspace/
+
+# machine-specific launchd plist (copy from the .example template)
+engine/launchd/com.aioffice.engine.plist
+
+# personal local launchers
+launch.sh
+start-tunnel.sh
+
+# local demo/scratch databases
+*.db
+*.db-wal
+*.db-shm
